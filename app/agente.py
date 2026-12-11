@@ -28,7 +28,7 @@ FERRAMENTAS = [
          "periodo": {**_STR, "enum": ["manha", "tarde", "qualquer"], "description": "Filtro opcional de período"}},
          "required": ["especialidade", "data_inicio", "dias"]}},
     {"name": "agendar",
-     "description": "Agenda uma consulta. Só chame depois de o cliente confirmar nome completo, telefone, especialidade e horário.",
+     "description": "Agenda uma consulta. PROIBIDO chamar na mesma resposta em que o paciente informa os dados: primeiro mostre o resumo (nome, telefone, especialidade, data e hora) e pergunte 'Posso confirmar?'. Só chame depois que o paciente responder que sim.",
      "parameters": {"type": "object", "properties": {
          "nome": {**_STR, "description": "Nome completo do paciente"},
          "telefone": {**_STR, "description": "Telefone com DDD"},

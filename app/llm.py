@@ -46,7 +46,7 @@ class GeminiLLM(LLM):
             raise LLMError("Defina a variável de ambiente GEMINI_API_KEY.")
         self.client = genai.Client(api_key=chave)
         # Modelo Flash com camada gratuita (conferido na documentação em dez/2026); troque por env.
-        self.modelo = os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
+        self.modelo = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
     def _conteudos(self, messages: list[dict]):
         from google.genai import types
@@ -81,6 +81,13 @@ class GeminiLLM(LLM):
         cfg = types.GenerateContentConfig(
             system_instruction=system, tools=[types.Tool(function_declarations=decl)], temperature=0.3,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
+        # Raciocínio mínimo: atendimento precisa de resposta rápida (o padrão "pensa" demais e leva 30-80 s).
+        nivel = os.getenv("GEMINI_THINKING", "low")
+        if nivel != "padrao":
+            try:
+                cfg.thinking_config = types.ThinkingConfig(thinking_level=nivel)
+            except Exception:  # SDK antigo ou modelo sem thinking_level
+                cfg.thinking_config = types.ThinkingConfig(thinking_budget=0)
         ultimo = None
         for tentativa in range(3):
             try:
