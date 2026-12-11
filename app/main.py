@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app import agenda as ag
 from app import whatsapp as wa
-from app.agente import Agente
+from app.agente import Agente, limpar_marca
 from app.llm import obter_llm
 from app.sessoes import LimiteTaxa, Sessoes
 
@@ -71,7 +71,8 @@ def criar_app() -> FastAPI:
         response.set_cookie("sid", sid, max_age=86400, httponly=True,
                             samesite="none" if https else "lax", secure=https)
         hist = sessoes.obter("web:" + sid)
-        resposta, eventos = await run_in_threadpool(agente.responder, hist, texto)
+        marca = limpar_marca(dados.get("marca"))  # inválida ou ausente: usa o nome padrão
+        resposta, eventos = await run_in_threadpool(lambda: agente.responder(hist, texto, marca=marca))
         return {"resposta": resposta, "eventos": eventos}
 
     # ---------------- WhatsApp

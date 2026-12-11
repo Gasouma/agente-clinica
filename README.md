@@ -15,6 +15,24 @@ Demo ao vivo: em publicação (clínica fictícia)
 - **Responde dúvidas com base no que a clínica escreveu**: horário, endereço, convênios, valores, documentos, preparo de exames, política de cancelamento. Se a informação não está no FAQ, ele diz que não sabe em vez de inventar.
 - **Funciona também como chat na web**, para colocar no site da clínica.
 
+## Personalize para a sua marca
+
+O mesmo agente muda de identidade em segundos: 5 temas prontos, nome da clínica, cor principal e logo. Clique em **Personalizar** no topo da demo, escolha e copie o link. As mudanças valem na hora e o agente passa a se apresentar com o nome escolhido.
+
+| Aurora | Clássico | Sorriso |
+|---|---|---|
+| ![Aurora](docs/temas/aurora.png) | ![Clássico](docs/temas/classico.png) | ![Sorriso](docs/temas/sorriso.png) |
+| **Essência** | **Noturno** | **No celular (375 px)** |
+| ![Essência](docs/temas/essencia.png) | ![Noturno](docs/temas/noturno.png) | ![Celular](docs/temas/mobile-375.png) |
+
+Exemplo de link personalizado (abrir o link aplica tudo):
+
+```
+http://localhost:8000/?tema=essencia&marca=Cl%C3%ADnica%20Bem-Estar&cor=%23a5655a&logo=https%3A%2F%2Fexemplo.com%2Flogo.png
+```
+
+Parâmetros: `tema` (`aurora`, `classico`, `sorriso`, `essencia`, `noturno`), `marca` (até 40 caracteres: letras, números, espaço e `& . - '`), `cor` (`#RRGGBB`) e `logo` (somente `https`; se a imagem não carregar, aparece a inicial da marca).
+
 ## Como funciona
 
 ```mermaid
@@ -31,7 +49,7 @@ O agente recebe a mensagem, decide qual ferramenta usar (buscar no FAQ, listar h
 
 ## Tecnologias
 
-Python 3.12, FastAPI, SQLite, rank-bm25 (busca no FAQ), Google Gemini (`google-genai`) ou Ollama (modelo local), WhatsApp Cloud API (Meta), Docker, Hugging Face Spaces. O projeto tem 19 testes automatizados com pytest.
+Python 3.12, FastAPI, SQLite, rank-bm25 (busca no FAQ), Google Gemini (`google-genai`) ou Ollama (modelo local), WhatsApp Cloud API (Meta), Docker, Hugging Face Spaces. O projeto tem 34 testes automatizados com pytest.
 
 ## Rodar localmente
 
