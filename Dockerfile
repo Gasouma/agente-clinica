@@ -15,4 +15,4 @@ RUN mkdir -p data
 
 EXPOSE 7860
 # Segredos (GEMINI_API_KEY etc.) entram como "Secrets" do Space, nunca na imagem.
-CMD ["uvicorn", "app.main:criar_app", "--factory", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["uvicorn", "app.main:criar_app", "--factory", "--host", "0.0.0.0", "--port", "7860", "--proxy-headers", "--forwarded-allow-ips", "*"]
