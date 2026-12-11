@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Aurora Saúde - Atendimento virtual (demonstração)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-icone" aria-hidden="true">A</span>
+      <div>
+        <h1>Clínica Aurora Saúde</h1>
+        <p>Atendimento virtual</p>
+      </div>
+    </div>
+    <span class="selo">Demonstração</span>
+  </header>
+
+  <main class="layout">
+    <section class="chat" aria-label="Conversa">
+      <div class="chat-cab">
+        <span class="avatar" aria-hidden="true">AS</span>
+        <div>
+          <strong>Assistente Aurora</strong>
+          <small><i class="ponto"></i> online agora</small>
+        </div>
+      </div>
+      <div id="mensagens" class="mensagens" aria-live="polite"></div>
+      <div id="sugestoes" class="sugestoes"></div>
+      <form id="form" class="composer" autocomplete="off">
+        <input id="campo" type="text" maxlength="500" placeholder="Digite sua mensagem..." aria-label="Mensagem">
+        <button type="submit" id="enviar" aria-label="Enviar">Enviar</button>
+      </form>
+    </section>
+
+    <aside class="agenda" aria-label="Agenda do dia">
+      <div class="agenda-cab">
+        <h2>Agenda da clínica</h2>
+        <span class="ao-vivo"><i class="ponto"></i> ao vivo</span>
+      </div>
+      <div id="dias" class="dias"></div>
+      <p id="resumo" class="resumo"></p>
+      <ul id="lista" class="lista"></ul>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    Clínica fictícia, demonstração. Os dados são inventados e nenhuma informação médica é fornecida.
+    Em caso de urgência, ligue 192 (SAMU).
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
