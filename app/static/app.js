@@ -295,3 +295,9 @@ aplicar();
 salvar();
 montarDias(); carregarAgenda(isoDia(0));
 setInterval(() => carregarAgenda(), 20000);
+
+// Link do rodapé: WhatsApp com mensagem pré-preenchida
+(() => {
+  const a = document.getElementById("cta-contato");
+  if (a) a.href = "https://wa.me/5527999941688?text=" + encodeURIComponent("Olá, Gabriel! Vi a demo do agente de atendimento e quero um para o meu negócio.");
+})();

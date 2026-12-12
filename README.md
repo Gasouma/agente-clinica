@@ -2,7 +2,7 @@
 
 Um assistente que atende seus pacientes no WhatsApp a qualquer hora, tira as dúvidas mais comuns e marca, remarca e cancela consultas direto na agenda. A recepção deixa de repetir as mesmas respostas o dia inteiro, e o paciente deixa de esperar o horário comercial para conseguir uma vaga.
 
-Demo ao vivo: em publicação (clínica fictícia)
+Demo ao vivo: https://agente-clinica-aurora.onrender.com (clínica fictícia; no plano gratuito o primeiro acesso pode demorar até 1 minuto)
 
 ![Demonstração do agente](docs/preview.png)
 
@@ -138,7 +138,11 @@ Adapto o agente para a sua clínica ou consultório:
 - lembretes de consulta por WhatsApp;
 - publicação no seu próprio servidor ou conta.
 
-Contato: perfil do GitHub https://github.com/Gasouma
+## Quer um agente assim?
+
+Fale com Gabriel Martins: [WhatsApp +55 27 99994-1688](https://wa.me/5527999941688) ou [sgabrielm2001@hotmail.com](mailto:sgabrielm2001@hotmail.com).
+
+Manter acordado: o workflow `.github/workflows/manter-acordado.yml` consulta `/health` a cada 10 minutos para o Render gratuito não dormir (o GitHub pausa crons após 60 dias sem commits no repositório).
 
 ## Licença
 

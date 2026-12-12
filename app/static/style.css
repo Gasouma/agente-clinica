@@ -248,6 +248,8 @@ button, input { font-family: var(--fonte-texto); }
 @keyframes destaque { 0% { background: var(--acento-flash); transform: scale(1.03); } 100% { background: var(--acento-suave); transform: none; } }
 
 .rodape { text-align: center; font-size: .75rem; color: var(--texto-suave); padding: 12px 20px 16px; }
+.cta-rodape { display: inline-block; margin-top: 6px; padding: 6px 4px; color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.cta-rodape:hover, .cta-rodape:focus-visible { color: var(--texto); }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; padding: 12px; }
