@@ -4,7 +4,7 @@ Um assistente que atende seus pacientes no WhatsApp a qualquer hora, tira as dú
 
 Demo ao vivo: https://agente-clinica-aurora.onrender.com (clínica fictícia; no plano gratuito o primeiro acesso pode demorar até 1 minuto)
 
-![Demonstração do agente](docs/preview.png)
+![Demonstração do agente](docs/demo.gif)
 
 ## O que ele faz
 
